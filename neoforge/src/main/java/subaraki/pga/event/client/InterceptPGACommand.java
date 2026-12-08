@@ -17,7 +17,7 @@ public class InterceptPGACommand {
         if (event.getOriginalMessage().startsWith("pga") && event.getOriginalMessage().endsWith(" print")) {
             event.setCanceled(true);
             ScreenPackReader.printMissing();
-            ClientReferences.getClientPlayer().displayClientMessage(Component.literal("printed missing screens to latest.log"), false);
+            ClientReferences.getClientPlayer().sendSystemMessage(Component.literal("printed missing screens to latest.log"));
         }
     }
 }

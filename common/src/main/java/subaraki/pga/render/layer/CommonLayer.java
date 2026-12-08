@@ -70,7 +70,7 @@ public class CommonLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
                         float translateY = -centerY * PIXELSCALE - headToCenterOffset;
 
                         if (ConfigHandler.renderDefault()) {
-                            submitNodeCollector.submitCustomGeometry(stack, RenderTypes.entitySmoothCutout(resLoc), (pose, vertexConsumer) -> renderOnFace(pose, vertexConsumer, sizeX, sizeY, texture_size_x, texture_size_y, translateX, translateY, lightCoords));
+                            submitNodeCollector.submitCustomGeometry(stack, RenderTypes.entityCutout(resLoc), (pose, vertexConsumer) -> renderOnFace(pose, vertexConsumer, sizeX, sizeY, texture_size_x, texture_size_y, translateX, translateY, lightCoords));
 
                         } else {
                             //move to above the player head, centered and mirrored on head
@@ -94,7 +94,7 @@ public class CommonLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
                                 submitNodeCollector.submitCustomGeometry(stack, RenderTypes.entityCutout(CLOUD), (pose, vertex) -> {
                                     renderCloud(pose, vertex, gui_size_x, gui_size_y, lightCoords, flag);
                                 });
-                                submitNodeCollector.submitCustomGeometry(stack, RenderTypes.entitySmoothCutout(resLoc), (pose, vertex) -> {
+                                submitNodeCollector.submitCustomGeometry(stack, RenderTypes.entityCutout(resLoc), (pose, vertex) -> {
                                     renderScreenAroundCloud(pose, vertex, sizeX, sizeY, texture_size_x, texture_size_y, lightCoords, flag);
                                 });
                             }

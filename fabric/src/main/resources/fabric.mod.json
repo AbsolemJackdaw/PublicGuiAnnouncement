@@ -30,9 +30,9 @@
   ],
   "depends": {
     "fabricloader": ">=0.14",
-    "fabric": "*",
-    "minecraft": ">=1.19.3",
-    "java": ">=17"
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}",
+    "java": ">=25"
   },
   "suggests": {
     "another-mod": "*"
