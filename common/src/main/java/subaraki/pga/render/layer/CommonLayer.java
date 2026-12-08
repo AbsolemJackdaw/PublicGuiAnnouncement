@@ -33,8 +33,8 @@ public class CommonLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
     @Override
     public void submit(PoseStack stack, SubmitNodeCollector submitNodeCollector, int lightCoords, AvatarRenderState avatarRenderState, float v, float v1) {
 
-        if (Minecraft.getInstance().screen instanceof InventoryScreen
-                || Minecraft.getInstance().screen instanceof CreativeModeInventoryScreen) {
+        if (Minecraft.getInstance().gui.screen() instanceof InventoryScreen
+                || Minecraft.getInstance().gui.screen() instanceof CreativeModeInventoryScreen) {
             return;
         }
 
@@ -57,7 +57,7 @@ public class CommonLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
                         } else {
                             // undo body rotation. render independant of player rotation
                             float f = Mth.rotLerp(avatarRenderState.walkAnimationPos, avatarRenderState.bodyRot, avatarRenderState.bodyRot);
-                            stack.mulPose(Axis.YP.rotationDegrees(180.0F - f));
+                            stack.rotate(Axis.YP.rotationDegrees(180.0F - f));
                         }
 
 
@@ -166,10 +166,10 @@ public class CommonLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
             Vec3 cam = Minecraft.getInstance().getCameraEntity().position();
             Vec3 player = new Vec3(x, y, z);
             float rotY = (float) Math.atan2((cam.x - player.x), (cam.z - player.z));
-            stack.mulPose(Axis.YP.rotation(-rotY));
+            stack.rotate(Axis.YP.rotation(-rotY));
         } else if (ConfigHandler.bubbleDefault().equals("CAMERA")) {
             float rotY = Minecraft.getInstance().getCameraEntity().getYRot();
-            stack.mulPose(Axis.YP.rotationDegrees(rotY));
+            stack.rotate(Axis.YP.rotationDegrees(rotY));
         }
         stack.translate(-off, 0, 0);
     }

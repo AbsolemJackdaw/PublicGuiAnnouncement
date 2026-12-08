@@ -4,10 +4,12 @@ import net.minecraft.client.gui.screens.*;
 import net.minecraft.client.gui.screens.achievement.StatsScreen;
 import net.minecraft.client.gui.screens.advancements.AdvancementsScreen;
 import net.minecraft.client.gui.screens.inventory.*;
+import net.minecraft.client.gui.screens.multiplayer.ServerSelectionList;
 import net.minecraft.client.gui.screens.options.*;
 import net.minecraft.client.gui.screens.options.controls.ControlsScreen;
 import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
 import net.minecraft.client.gui.screens.packs.PackSelectionScreen;
+import net.minecraft.client.gui.screens.social.SocialInteractionsScreen;
 import net.minecraft.world.inventory.*;
 
 import java.util.ArrayList;
@@ -117,7 +119,7 @@ public class VanillaMenus {
         entry = new ScreenEntry(StatsScreen.class.getName(), "publicguiannouncement:textures/gui/stat_menu.png", 255, 144, 255, 144);
         vanillaMenus.add(entry);
 
-        entry = new ScreenEntry(ShareToLanScreen.class.getName(), "publicguiannouncement:textures/gui/lan_menu.png", 255, 144, 255, 144);
+        entry = new ScreenEntry(WorldOptionsScreen.class.getName(), "publicguiannouncement:textures/gui/lan_menu.png", 255, 144, 255, 144);
         vanillaMenus.add(entry);
 
         entry = new ScreenEntry(SkinCustomizationScreen.class.getName(), "publicguiannouncement:textures/gui/skin_menu.png", 255, 255, 255, 255);
@@ -154,6 +156,9 @@ public class VanillaMenus {
         vanillaMenus.add(entry);
 
         entry = new ScreenEntry(CreditsAndAttributionScreen.class.getName(), "publicguiannouncement:textures/gui/creditsandattribution_menu.png", 255, 144, 255, 144);
+        vanillaMenus.add(entry);
+
+        entry = new ScreenEntry(SocialInteractionsScreen.class.getName(), "publicguiannouncement:textures/gui/socialinteraction_menu.png", 255, 126, 255, 126);
         vanillaMenus.add(entry);
 
     }

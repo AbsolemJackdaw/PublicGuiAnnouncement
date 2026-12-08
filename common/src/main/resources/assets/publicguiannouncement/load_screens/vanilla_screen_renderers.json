@@ -185,7 +185,8 @@
       "texSize": [
         255,
         144
-      ]    },
+      ]
+    },
     {
       "class": "net.minecraft.client.gui.screens.LanguageSelectScreen",
       "texture": "publicguiannouncement:textures/gui/language_menu.png",
@@ -196,7 +197,8 @@
       "texSize": [
         255,
         144
-      ]    },
+      ]
+    },
     {
       "class": "net.minecraft.client.gui.screens.packs.PackSelectionScreen",
       "texture": "publicguiannouncement:textures/gui/resource_menu.png",
@@ -285,6 +287,35 @@
         255,
         144
       ]
+    },
+    {
+      "class": "net.minecraft.client.gui.screens.social.SocialInteractionsScreen",
+      "texture": "publicguiannouncement:textures/gui/socialinteraction_menu.png",
+      "size": [
+        255,
+        126
+      ],
+      "texSize": [
+        255,
+        126
+      ]
+    },
+    {
+      "class": "net.minecraft.client.gui.screens.options.OnlineOptionsScreen",
+      "texture": "publicguiannouncement:textures/gui/onlineoptions.png",
+      "size": [
+        255,
+        198
+      ],
+      "texSize": [
+        255,
+        198
+      ]
+    },
+    {
+      "class": "net.minecraft.client.gui.screens.PrivacyConfirmLinkScreen",
+      "texture": "publicguiannouncement:textures/gui/link_ext_menu.png",
+      "fullsize": 255
     }
   ]
 }

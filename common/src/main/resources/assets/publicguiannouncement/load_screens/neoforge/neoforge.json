@@ -2,7 +2,7 @@
   "screens": [
     {
       "COMMENT": "neoforge support",
-      "class": "net.neoforged.neoforge.client.gui.ModListScreen",
+      "class": "net.neoforged.neoforge.client.gui.modlist.ModListScreen",
       "texture": "publicguiannouncement:textures/gui/mod_menu.png",
       "size": [
         255,
