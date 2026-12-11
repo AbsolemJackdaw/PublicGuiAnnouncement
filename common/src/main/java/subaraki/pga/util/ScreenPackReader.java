@@ -9,8 +9,7 @@ import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import subaraki.pga.config.ConfigHandler;
-import subaraki.pga.mod.CommonScreenMod;
+import subaraki.pga.mod.Constants;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -23,7 +22,7 @@ import java.util.List;
 
 public class ScreenPackReader extends SimplePreparableReloadListener<ArrayList<JsonObject>> {
 
-    public static final ScreenEntry MISSING_SCREEN = new ScreenEntry("missing.class", CommonScreenMod.MODID + ":textures/gui/missing.png", 0, 0, 0, 0);
+    public static final ScreenEntry MISSING_SCREEN = new ScreenEntry("missing.class", Constants.MODID + ":textures/gui/missing.png", 0, 0, 0, 0);
     private static HashMap<String, ScreenEntry> mappedScreens = new HashMap<>();
     private static final List<String> missingEntries = new ArrayList<>();
     private static final Logger log = LogManager.getLogger("Missing Entries");
@@ -82,14 +81,14 @@ public class ScreenPackReader extends SimplePreparableReloadListener<ArrayList<J
                 }
             }
         } catch (IOException e) {
-            CommonScreenMod.LOG.warn("************************************");
-            CommonScreenMod.LOG.warn("!*!*!*!*!");
-            CommonScreenMod.LOG.warn("No Screens Detected. You will not be able to use ");
-            CommonScreenMod.LOG.warn("the Public Gui Announcement Mod correctly.");
-            CommonScreenMod.LOG.warn("Make sure to select or set some in the resourcepack gui !");
-            CommonScreenMod.LOG.warn("Or verify your pga json in assets/any_modid/load_screens  !");
-            CommonScreenMod.LOG.warn("!*!*!*!*!");
-            CommonScreenMod.LOG.warn("************************************");
+            Constants.LOG.warn("************************************");
+            Constants.LOG.warn("!*!*!*!*!");
+            Constants.LOG.warn("No Screens Detected. You will not be able to use ");
+            Constants.LOG.warn("the Public Gui Announcement Mod correctly.");
+            Constants.LOG.warn("Make sure to select or set some in the resourcepack gui !");
+            Constants.LOG.warn("Or verify your pga json in assets/any_modid/load_screens  !");
+            Constants.LOG.warn("!*!*!*!*!");
+            Constants.LOG.warn("************************************");
 
             e.printStackTrace();
         }
@@ -98,8 +97,6 @@ public class ScreenPackReader extends SimplePreparableReloadListener<ArrayList<J
 
     @Override
     protected void apply(ArrayList<JsonObject> o, ResourceManager resourceManager, ProfilerFiller profilerFiller) {
-        //reload config for people to change values at runtime
-        ConfigHandler.reload();
         //also, this shouldnt be here, but i'm not about to make an extra loader only for this line
         if (o != null && !o.isEmpty()) {
 
@@ -142,7 +139,7 @@ public class ScreenPackReader extends SimplePreparableReloadListener<ArrayList<J
                             }
 
                             ScreenEntry entry = new ScreenEntry(fullName, path, sizeX, sizeY, texX, texY);
-                            CommonScreenMod.LOG.info(String.format("Loaded %s for %s : file size %d x %d , tex size %d x %d", entry.getResLoc(), entry.getRefName(),
+                            Constants.LOG.info(String.format("Loaded %s for %s : file size %d x %d , tex size %d x %d", entry.getResLoc(), entry.getRefName(),
                                     entry.getTexX(), entry.getTexY(), entry.getSizeX(), entry.getSizeY()));
 
                             mappedScreens.put(entry.getRefName(), entry);

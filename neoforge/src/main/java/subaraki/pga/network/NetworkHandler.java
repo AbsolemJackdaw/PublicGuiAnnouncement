@@ -6,11 +6,11 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
-import subaraki.pga.mod.CommonScreenMod;
+import subaraki.pga.mod.Constants;
 import subaraki.pga.mod.ScreenMod;
 import subaraki.pga.util.ClientReferences;
 
-@EventBusSubscriber(modid = CommonScreenMod.MODID)
+@EventBusSubscriber(modid = Constants.MODID)
 public class NetworkHandler {
 
     private static final String PROTOCOL_VERSION = "1";

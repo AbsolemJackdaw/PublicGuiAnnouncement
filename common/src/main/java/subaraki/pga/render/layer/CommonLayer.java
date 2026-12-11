@@ -18,12 +18,12 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import subaraki.pga.capability.IPGAState;
-import subaraki.pga.config.ConfigHandler;
-import subaraki.pga.mod.CommonScreenMod;
+import subaraki.pga.config.Config;
+import subaraki.pga.mod.Constants;
 
 public class CommonLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 
-    private static final Identifier CLOUD = Identifier.fromNamespaceAndPath(CommonScreenMod.MODID, "textures/gui/cloud.png");
+    private static final Identifier CLOUD = Identifier.fromNamespaceAndPath(Constants.MODID, "textures/gui/cloud.png");
     private static final float PIXELSCALE = 0.0625F;
 
     public CommonLayer(RenderLayerParent<AvatarRenderState, PlayerModel> renderer) {
@@ -52,7 +52,7 @@ public class CommonLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 
                         stack.pushPose();
 
-                        if (ConfigHandler.renderDefault()) {
+                        if (Config.renderDefault()) {
                             getParentModel().getHead().translateAndRotate(stack);
                         } else {
                             // undo body rotation. render independant of player rotation
@@ -69,7 +69,7 @@ public class CommonLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
                         float translateX = centerX * PIXELSCALE;
                         float translateY = -centerY * PIXELSCALE - headToCenterOffset;
 
-                        if (ConfigHandler.renderDefault()) {
+                        if (Config.renderDefault()) {
                             submitNodeCollector.submitCustomGeometry(stack, RenderTypes.entityCutout(resLoc), (pose, vertexConsumer) -> renderOnFace(pose, vertexConsumer, sizeX, sizeY, texture_size_x, texture_size_y, translateX, translateY, lightCoords));
 
                         } else {
@@ -81,7 +81,7 @@ public class CommonLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
                             if (Minecraft.getInstance().getCameraEntity() != null)
 //                                //only rotate to camera if the player isn't the camera itself (won't render then as the rotation is effectively null/NaN)
 //                                if (!renderedPlayer.getUUID().equals(Minecraft.getInstance().getCameraEntity().getUUID()))
-                                if (!ConfigHandler.bubbleDefault().equals("NONE"))
+                                if (!Config.FOLLOW_BUBBLE.equals(Config.Bubble.NONE))
                                     rotateToCamera(stack, avatarRenderState.x, avatarRenderState.y, avatarRenderState.z);
 
                             //draw cloud in dead center.
@@ -162,12 +162,12 @@ public class CommonLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
     private void rotateToCamera(PoseStack stack, double x, double y, double z) {
         float off = 6f;
         stack.translate(off, 0, 0);
-        if (ConfigHandler.bubbleDefault().equals("PLAYER")) {
+        if (Config.FOLLOW_BUBBLE.equals(Config.Bubble.PLAYER)) {
             Vec3 cam = Minecraft.getInstance().getCameraEntity().position();
             Vec3 player = new Vec3(x, y, z);
             float rotY = (float) Math.atan2((cam.x - player.x), (cam.z - player.z));
             stack.rotate(Axis.YP.rotation(-rotY));
-        } else if (ConfigHandler.bubbleDefault().equals("CAMERA")) {
+        } else if (Config.FOLLOW_BUBBLE.equals(Config.Bubble.CAMERA)) {
             float rotY = Minecraft.getInstance().getCameraEntity().getYRot();
             stack.rotate(Axis.YP.rotationDegrees(rotY));
         }

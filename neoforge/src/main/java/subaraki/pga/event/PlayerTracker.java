@@ -5,11 +5,11 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
-import subaraki.pga.mod.CommonScreenMod;
+import subaraki.pga.mod.Constants;
 import subaraki.pga.mod.ScreenMod;
 import subaraki.pga.network.CPacketTracking;
 
-@EventBusSubscriber(modid = CommonScreenMod.MODID)
+@EventBusSubscriber(modid = Constants.MODID)
 public class PlayerTracker {
 
     @SubscribeEvent

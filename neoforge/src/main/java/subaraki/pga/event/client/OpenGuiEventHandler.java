@@ -6,13 +6,12 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import net.neoforged.neoforge.network.PacketDistributor;
 import subaraki.pga.event.CommonGuiOpenEvent;
-import subaraki.pga.mod.CommonScreenMod;
+import subaraki.pga.mod.Constants;
 import subaraki.pga.mod.ScreenMod;
 import subaraki.pga.util.ClientReferences;
 
-@EventBusSubscriber(modid = CommonScreenMod.MODID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = Constants.MODID, value = Dist.CLIENT)
 public class OpenGuiEventHandler {
 
     @SubscribeEvent

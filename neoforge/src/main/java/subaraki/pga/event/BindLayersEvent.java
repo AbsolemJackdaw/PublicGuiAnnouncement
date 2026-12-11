@@ -5,10 +5,10 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import subaraki.pga.mod.CommonScreenMod;
+import subaraki.pga.mod.Constants;
 import subaraki.pga.render.layer.CommonLayer;
 
-@EventBusSubscriber(modid = CommonScreenMod.MODID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = Constants.MODID, value = Dist.CLIENT)
 public class BindLayersEvent {
 
     @SubscribeEvent

@@ -2,6 +2,7 @@ package subaraki.pga.mixin;
 
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.screens.Screen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -12,7 +13,7 @@ import subaraki.pga.event.CommonGuiOpenEvent;
 import subaraki.pga.network.SPacketTracking;
 import subaraki.pga.util.ClientReferences;
 
-@Mixin(Minecraft.class)
+@Mixin(Gui.class)
 public class GuiOpenMixin {
 
     @Inject(method = "setScreen", at = @At("TAIL"))

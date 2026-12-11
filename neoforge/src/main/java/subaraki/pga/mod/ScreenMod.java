@@ -9,9 +9,9 @@ import subaraki.pga.capability.ScreenData;
 
 import java.util.function.Supplier;
 
-@Mod(CommonScreenMod.MODID)
-public class ScreenMod extends CommonScreenMod {
-    private static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, CommonScreenMod.MODID);
+@Mod(Constants.MODID)
+public class ScreenMod extends Constants {
+    private static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, Constants.MODID);
     // No serialization
     public static final Supplier<AttachmentType<ScreenData>> PGA_DATA = ATTACHMENT_TYPES.register(
             "pga_data", () -> AttachmentType.builder(ScreenData::new).build()
@@ -19,5 +19,6 @@ public class ScreenMod extends CommonScreenMod {
 
     public ScreenMod(IEventBus bus) {
         ATTACHMENT_TYPES.register(bus);
+        Constants.registerConfig();
     }
 }
