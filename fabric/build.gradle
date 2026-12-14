@@ -92,5 +92,6 @@ modrinth {
     dependencies {
         required.project("fabric-api")
         required.project("resourceful-config")
+        required.project("cardinal-components-api")
     }
 }

@@ -6,7 +6,7 @@ plugins {
 }
 repositories {
     mavenCentral()
-    maven {url "https://maven.teamresourceful.com/repository/maven-public/"}
+    maven { url "https://maven.teamresourceful.com/repository/maven-public/" }
 }
 
 dependencies {
@@ -82,6 +82,7 @@ tasks.register('publishCurseForge', net.darkhax.curseforgegradle.TaskPublishCurs
     mainFile.addJavaVersion("Java ${java_version}")
     mainFile.addGameVersion("${minecraft_version}", "Client", "Server")
     mainFile.addModLoader("${mod_loader}")
+    mainFile.addRequirement('resourceful-config')
 }
 modrinth {
     token.set(project.findProperty('modrinth_api_token'))
@@ -92,4 +93,8 @@ modrinth {
     uploadFile.set(tasks.jar)
     loaders = ["${mod_loader.toLowerCase()}"]
     gameVersions = ["${minecraft_version}"]
+
+    dependencies {
+        required.project("resourceful-config")
+    }
 }
