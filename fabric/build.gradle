@@ -95,3 +95,10 @@ modrinth {
         required.project("cardinal-components-api")
     }
 }
+
+tasks.register("publish2platforms"){
+    group = "publish"
+    dependsOn(tasks.build)
+    dependsOn(tasks.modrinth)
+    dependsOn(tasks.publishCurseForge)
+}

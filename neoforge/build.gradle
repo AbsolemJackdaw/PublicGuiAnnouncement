@@ -98,3 +98,10 @@ modrinth {
         required.project("resourceful-config")
     }
 }
+
+tasks.register("publish2platforms"){
+    group = "publish"
+    dependsOn(tasks.build)
+    dependsOn(tasks.modrinth)
+    dependsOn(tasks.publishCurseForge)
+}

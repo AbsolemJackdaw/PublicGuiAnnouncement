@@ -17,8 +17,8 @@ public class MixinPlayerRenderer<AvatarlikeEntity extends Avatar & ClientAvatarE
     @Inject(method = "Lnet/minecraft/client/renderer/entity/player/AvatarRenderer;extractRenderState(Lnet/minecraft/world/entity/Avatar;Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V", at = @At("HEAD"))
     public void pga$extractRenderState(AvatarlikeEntity entity, AvatarRenderState reusedState, float partialTick, CallbackInfo ci) {
 
-        if (reusedState instanceof IPGAState state) {
-            state.pga$setData((Player) entity);
+        if (entity instanceof Player player && reusedState instanceof IPGAState state) {
+            state.pga$setData(player);
         }
     }
 }
