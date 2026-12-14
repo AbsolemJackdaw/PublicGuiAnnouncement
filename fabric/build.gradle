@@ -55,16 +55,18 @@ dependencies {
     modImplementation include("dev.onyxstudios.cardinal-components-api:cardinal-components-entity:${cardinal}")
 }
 
+def mod_loader = project.projectDir.name
+
 tasks.register('publishCurseForge', net.darkhax.curseforgegradle.TaskPublishCurseForge) {
     apiToken = findProperty('cf_api_token')
-    // The main file to upload
-    def mainFile = upload(cf_project, file("${project.buildDir}/libs/${archivesBaseName}-${version}.jar"))
-    mainFile.displayName = "Public GUI Announcement-fabric-${minecraft_version}-${version}"
+    def mainFile = upload(cf_project, layout.buildDirectory.file("libs/${base.archivesName.get()}-${version}.jar"))
+    mainFile.displayName = "${mod_name}-${mod_loader.toLowerCase()}-${minecraft_version}-${version}"
     mainFile.releaseType = "${releasetype}"
     mainFile.changelog = "${changelog}"
     mainFile.changelogType = 'markdown'
-    mainFile.addJavaVersion('Java 17')
-    mainFile.addGameVersion("${minecraft_version}")
+    mainFile.addJavaVersion("Java ${java_version}")
+    mainFile.addGameVersion("${minecraft_version}", "Client", "Server")
+    mainFile.addModLoader("${mod_loader}")
     mainFile.addModLoader('fabric')
     mainFile.addModLoader('quilt')
     mainFile.addRequirement('fabric-api')
@@ -76,8 +78,10 @@ modrinth {
     token.set(project.findProperty('modrinth_api_token'))
     projectId.set(modrinth_project)
     changelog = "${changelog}"
-    versionName.set("${mod_name}-Fabric-${minecraft_version}-$version")
+    versionName.set("${mod_name}-${mod_loader}-${minecraft_version}-$version")
     versionType.set("${releasetype}")
+    loaders = ["${mod_loader.toLowerCase()}"]
+    gameVersions = ["${minecraft_version}"]
     uploadFile.set(tasks.remapJar)
     dependencies {
         required.project("fabric-api")
@@ -85,6 +89,7 @@ modrinth {
 }
 
 tasks.register("publish2platforms"){
+    group="publish"
     dependsOn(tasks.build)
     dependsOn(tasks.modrinth)
     dependsOn(tasks.publishCurseForge)
