@@ -2,6 +2,7 @@ package subaraki.pga.config;
 
 import com.teamresourceful.resourcefulconfig.api.annotations.ConfigEntry;
 import com.teamresourceful.resourcefulconfig.api.annotations.ConfigInfo;
+import com.teamresourceful.resourcefulconfig.api.annotations.ConfigOption;
 import subaraki.pga.mod.Constants;
 
 @com.teamresourceful.resourcefulconfig.api.annotations.Config(value = Constants.MODID)
@@ -18,6 +19,13 @@ public class Config {
             translation = "config.followbubble"
     )
     public static Bubble FOLLOW_BUBBLE = Bubble.NONE;
+
+    @ConfigEntry(
+            id = "uiscalebubble",
+            translation = "config.uiscale"
+    )
+    @ConfigOption.Range(min = 0.2f, max = 2f)
+    public static float bubbleUIscale = 0.6f;
 
     public static boolean renderDefault() {
         return !THINK_BUBBLE;

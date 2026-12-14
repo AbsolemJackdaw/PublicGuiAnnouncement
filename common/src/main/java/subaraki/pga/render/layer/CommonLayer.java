@@ -24,7 +24,8 @@ import subaraki.pga.mod.Constants;
 public class CommonLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 
     private static final Identifier CLOUD = Identifier.fromNamespaceAndPath(Constants.MODID, "textures/gui/cloud.png");
-    private static final float PIXELSCALE = 0.0625F;
+    private static final float PIXELSCALE = 1f / 16f;
+    private static final float TEXTURESCALE = 1 / 255f;
 
     public CommonLayer(RenderLayerParent<AvatarRenderState, PlayerModel> renderer) {
         super(renderer);
@@ -44,11 +45,11 @@ public class CommonLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
                     Identifier resLoc = data.lookupResloc();
 
                     if (resLoc != null) {
-                        int gui_size_x = data.getClientScreen().getSizeX();
-                        int gui_size_y = data.getClientScreen().getSizeY();
+                        int gX = (data.getClientScreen().getSizeX());
+                        int gY = (data.getClientScreen().getSizeY());
 
-                        int texture_size_x = data.getClientScreen().getTexX();
-                        int texture_size_y = data.getClientScreen().getTexY();
+                        int tX = (data.getClientScreen().getTexX());
+                        int tY = (data.getClientScreen().getTexY());
 
                         stack.pushPose();
 
@@ -60,44 +61,36 @@ public class CommonLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
                             stack.rotate(Axis.YP.rotationDegrees(180.0F - f));
                         }
 
-
-                        float headToCenterOffset = PIXELSCALE * 4;
-                        float centerX = (gui_size_x / 2.0F) * PIXELSCALE;
-                        float centerY = (gui_size_y / 2.0F) * PIXELSCALE;
-                        float sizeX = gui_size_x * PIXELSCALE;
-                        float sizeY = gui_size_y * PIXELSCALE;
-                        float translateX = centerX * PIXELSCALE;
-                        float translateY = -centerY * PIXELSCALE - headToCenterOffset;
-
                         if (Config.renderDefault()) {
-                            submitNodeCollector.submitCustomGeometry(stack, RenderTypes.entityCutout(resLoc), (pose, vertexConsumer) -> renderOnFace(pose, vertexConsumer, sizeX, sizeY, texture_size_x, texture_size_y, translateX, translateY, lightCoords));
+                            float headToCenterOffset = 4 * PIXELSCALE;
+                            float centerX = (gX / 2.0F) * TEXTURESCALE;
+                            float centerY = (gY / 2.0F) * TEXTURESCALE;
+                            float translateX = centerX * PIXELSCALE;
+                            float translateY = -centerY - headToCenterOffset;
+                            float translateZ = -12 * PIXELSCALE;
+
+                            stack.translate(centerX, translateY, translateZ);
+                            stack.scale(TEXTURESCALE, TEXTURESCALE, TEXTURESCALE);
+                            submitNodeCollector.submitCustomGeometry(stack, RenderTypes.entityCutout(resLoc), (pose, vertexConsumer) ->
+                                    renderOnFace(pose, vertexConsumer, gX, gY, tX, tY, lightCoords));
 
                         } else {
-                            //move to above the player head, centered and mirrored on head
-                            stack.translate(translateX - sizeX * PIXELSCALE, translateY - sizeY * PIXELSCALE, 0);
-                            stack.scale(PIXELSCALE, PIXELSCALE, PIXELSCALE);
 
-                            //TODO reimplement
                             if (Minecraft.getInstance().getCameraEntity() != null)
-//                                //only rotate to camera if the player isn't the camera itself (won't render then as the rotation is effectively null/NaN)
-//                                if (!renderedPlayer.getUUID().equals(Minecraft.getInstance().getCameraEntity().getUUID()))
                                 if (!Config.FOLLOW_BUBBLE.equals(Config.Bubble.NONE))
                                     rotateToCamera(stack, avatarRenderState.x, avatarRenderState.y, avatarRenderState.z);
 
-                            //draw cloud in dead center.
-                            //stretch cloud to fit found gui sizes
-                            //cloud file has hardcoded size values
+                            stack.translate(PIXELSCALE * 8, PIXELSCALE * -30f, 0);
 
-                            for (boolean flag : new boolean[]{true, false}) {
-                                //render front : true
-                                //Render back : false
-                                submitNodeCollector.submitCustomGeometry(stack, RenderTypes.entityCutout(CLOUD), (pose, vertex) -> {
-                                    renderCloud(pose, vertex, gui_size_x, gui_size_y, lightCoords, flag);
-                                });
-                                submitNodeCollector.submitCustomGeometry(stack, RenderTypes.entityCutout(resLoc), (pose, vertex) -> {
-                                    renderScreenAroundCloud(pose, vertex, sizeX, sizeY, texture_size_x, texture_size_y, lightCoords, flag);
-                                });
-                            }
+                            submitNodeCollector.submitCustomGeometry(stack, RenderTypes.entityCutout(CLOUD), (pose, vertex) -> {
+                                renderCloud(pose, vertex, lightCoords);
+                            });
+                            submitNodeCollector.submitCustomGeometry(stack, RenderTypes.entityCutout(resLoc), (pose, vertex) -> {
+                                renderScreenAroundCloud(pose, vertex, gX, gY, tX, tY, lightCoords, true);
+                            });
+                            submitNodeCollector.submitCustomGeometry(stack, RenderTypes.entityCutout(resLoc), (pose, vertex) -> {
+                                renderScreenAroundCloud(pose, vertex, gX, gY, tX, tY, lightCoords, false);
+                            });
                         }
                         stack.popPose();
                     }
@@ -105,62 +98,61 @@ public class CommonLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
             });
     }
 
-    private void renderCloud(PoseStack.Pose stack, VertexConsumer vertex, int gui_size_x, int gui_size_y, int packedLight, boolean mirrored) {
-        float stretchX = gui_size_x / 255f;
-        float stretchY = gui_size_y / 255f;
-        stack.scale(stretchX, stretchY, 0);
-        if (!mirrored) {
-            stack.translate(255 * 0.0625f, 0, 0);
-        }
-        blitRect(stack, vertex, packedLight, OverlayTexture.NO_OVERLAY, 0, 0, 0, 0, 255 * 0.0625f, 255 * 0.0625f, 255, 255, mirrored);
+    private void renderCloud(PoseStack.Pose pose, VertexConsumer vertex, int packedLight) {
+        pose.scale(TEXTURESCALE, TEXTURESCALE, TEXTURESCALE);
+        blitRect(pose, vertex, packedLight, OverlayTexture.NO_OVERLAY, 255, 255, 255, 255, false);
     }
 
-    private void renderScreenAroundCloud(PoseStack.Pose stack, VertexConsumer vertex, float sizeX, float sizeY, int texture_size_x, int texture_size_y, int packedLight, boolean mirrored) {
-        //render gui twice : in front and behind cloud
-        var offsetZ = 0.02f;
-        var offsetX = sizeX / 4f;
-        if (mirrored) offsetZ *= -1f;
-        else offsetX *= 3f;
+    private void renderScreenAroundCloud(PoseStack.Pose pose, VertexConsumer vertex, float gX, float gY, int tX, int tY, int packedLight, boolean mirrored) {
+        //calculate difference between texture and ui size to correctly translate blit image.
+        var difX = tX - gX;
+        var centerX = tX + difX;
+        var difY = tY - gY;
+        var centerY = tY + difY;
+        //subtract difference from cloud size to find true center of image.
+        pose.translate((255f - centerX) / 2f * TEXTURESCALE, (255f - centerY) / 2f * TEXTURESCALE, 0);
 
-        //translate to center of original size
-        stack.translate(offsetX, sizeY / 4, offsetZ);
-        //Scale by half to fit cloud
-        stack.scale(0.5f, 0.5f, 0.5f);
-        blitRect(stack, vertex, packedLight, OverlayTexture.NO_OVERLAY, 0, 0, 0, 0, sizeX, sizeY, texture_size_x, texture_size_y, mirrored);
+        //scale ui inside cloud so it fits
+        var scale = Config.bubbleUIscale;
+        pose.translate(-(tX * ((1 - scale) / 2) * TEXTURESCALE), (tY * ((1 - scale) / 2) * TEXTURESCALE), mirrored ? -0.02f : 0.02f);
+        pose.scale(scale, scale, 1);
+
+        //downscale to factual pixel size, based off of cloud texture base (255f)
+        pose.scale(TEXTURESCALE, TEXTURESCALE, TEXTURESCALE);
+
+        blitRect(pose, vertex, packedLight, OverlayTexture.NO_OVERLAY, gX, gY, tX, tY, mirrored);
     }
 
-    protected static void blitRect(PoseStack.Pose pose, VertexConsumer builder, int packedLight, int overlay, float x0, float y0, float xt, float yt, float width, float height, int tWidth, int tHeight, boolean mirrored) {
+    protected static void blitRect(PoseStack.Pose pose, VertexConsumer builder, int packedLight, int overlay, float width, float height, int tWidth, int tHeight, boolean mirrored) {
 
-        float pixelScale = 0.0625f;
-        float tx0 = xt / (tWidth * pixelScale);
-        float ty0 = yt / (tHeight * pixelScale);
-        float tx1 = tx0 + width / (tWidth * pixelScale);
-        float ty1 = ty0 + height / (tHeight * pixelScale);
+        float tx0 = 0;
+        float ty0 = 0;
+        float tx1 = width / tWidth;
+        float ty1 = height / tHeight;
 
-        float x1 = x0 - width;
-        float y1 = y0 + height;
+        float x1 = -width;
+        float y1 = height;
 
         if (mirrored) {
-            x1 *= -1;
+            float temp = tx0;
+            tx0 = tx1;
+            tx1 = temp;
         }
 
         Matrix4f matrix = pose.pose();
-        builder.addVertex(matrix, x0, y1, 0.0f).setColor(1.0f, 1.0f, 1.0f, 1.0f).setUv(tx0, ty1).setOverlay(overlay).setLight(packedLight).setNormal(pose, 0, 0, 1);
+        builder.addVertex(matrix, 0, y1, 0.0f).setColor(1.0f, 1.0f, 1.0f, 1.0f).setUv(tx0, ty1).setOverlay(overlay).setLight(packedLight).setNormal(pose, 0, 0, 1);
         builder.addVertex(matrix, x1, y1, 0.0f).setColor(1.0f, 1.0f, 1.0f, 1.0f).setUv(tx1, ty1).setOverlay(overlay).setLight(packedLight).setNormal(pose, 0, 0, 1);
-        builder.addVertex(matrix, x1, y0, 0.0f).setColor(1.0f, 1.0f, 1.0f, 1.0f).setUv(tx1, ty0).setOverlay(overlay).setLight(packedLight).setNormal(pose, 0, 0, 1);
-        builder.addVertex(matrix, x0, y0, 0.0f).setColor(1.0f, 1.0f, 1.0f, 1.0f).setUv(tx0, ty0).setOverlay(overlay).setLight(packedLight).setNormal(pose, 0, 0, 1);
+        builder.addVertex(matrix, x1, 0, 0.0f).setColor(1.0f, 1.0f, 1.0f, 1.0f).setUv(tx1, ty0).setOverlay(overlay).setLight(packedLight).setNormal(pose, 0, 0, 1);
+        builder.addVertex(matrix, 0, 0, 0.0f).setColor(1.0f, 1.0f, 1.0f, 1.0f).setUv(tx0, ty0).setOverlay(overlay).setLight(packedLight).setNormal(pose, 0, 0, 1);
 
     }
 
-    private void renderOnFace(PoseStack.Pose stack, VertexConsumer vertex, float sizeX, float sizeY, int texture_size_x, int texture_size_y, float translateX, float translateY, int packedLight) {
-        //reguler rendering in front of the face
-        stack.translate(translateX, translateY, -0.75f);
-        stack.scale(PIXELSCALE, PIXELSCALE, PIXELSCALE);
-        blitRect(stack, vertex, packedLight, OverlayTexture.NO_OVERLAY, 0, 0, 0, 0, sizeX, sizeY, texture_size_x, texture_size_y, false);
+    private void renderOnFace(PoseStack.Pose stack, VertexConsumer vertex, float gX, float gY, int tX, int tY, int packedLight) {
+        blitRect(stack, vertex, packedLight, OverlayTexture.NO_OVERLAY, gX, gY, tX, tY, false);
     }
 
     private void rotateToCamera(PoseStack stack, double x, double y, double z) {
-        float off = 6f;
+        float off = 1 / 255f;
         stack.translate(off, 0, 0);
         if (Config.FOLLOW_BUBBLE.equals(Config.Bubble.PLAYER)) {
             Vec3 cam = Minecraft.getInstance().getCameraEntity().position();

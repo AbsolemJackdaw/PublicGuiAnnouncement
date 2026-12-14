@@ -67,7 +67,15 @@
     },
     {
       "class": "net.minecraft.client.gui.screens.ChatScreen",
-      "texture": "publicguiannouncement:textures/gui/chat.png"
+      "texture": "publicguiannouncement:textures/gui/chat.png",
+      "size": [
+        174,
+        162
+      ],
+      "texSize": [
+        256,
+        256
+      ]
     },
     {
       "class": "net.minecraft.client.gui.screens.inventory.ContainerScreen",
