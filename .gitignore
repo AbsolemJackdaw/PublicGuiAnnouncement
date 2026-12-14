@@ -125,3 +125,7 @@ run
 /neoforge/runs/client/options.txt
 /neoforge/runs/client/usercache.json
 /neoforge/runs/client/usernamecache.json
+/neoforge/runs/client/crash-reports/crash-2026-12-14_13.49.33-client.txt
+/neoforge/runs/client/logs/2026-12-14-8.log.gz
+/neoforge/runs/client/logs/2026-12-14-9.log.gz
+/neoforge/runs/client/logs/2026-12-14-10.log.gz
